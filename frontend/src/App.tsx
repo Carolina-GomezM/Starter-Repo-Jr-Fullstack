@@ -34,28 +34,114 @@ function App() {
   }, []);
 
   return (
-    <div className="max-w-4xl mx-auto p-8">
-      <h1 className="text-3xl font-bold text-gray-900 mb-2">
-        ROP — Residential Operating Platform
-      </h1>
-      <p className="text-gray-500 mb-8">Select a property to view its renewal risk dashboard.</p>
-
-      {loading && <p className="text-gray-400">Loading properties...</p>}
-      {error && <p className="text-red-600">Error: {error}</p>}
-
-      <div className="space-y-3">
-        {properties.map((p) => (
-          <Link
-            key={p.id}
-            to={`/properties/${p.id}/renewal-risk`}
-            className="block p-4 bg-white rounded-lg border border-gray-200 hover:border-blue-400 hover:shadow-sm transition"
+    <div className="min-h-screen" style={{ background: "#0d1117" }}>
+      <div className="max-w-2xl mx-auto p-8">
+        {/* Header */}
+        <div className="mb-10">
+          <p
+            style={{
+              fontSize: 11,
+              color: "#4a5568",
+              letterSpacing: "0.12em",
+              textTransform: "uppercase",
+              marginBottom: 8,
+              fontFamily: "'IBM Plex Mono', monospace",
+            }}
           >
-            <div className="font-semibold text-gray-900">{p.name}</div>
-            <div className="text-sm text-gray-500">
-              {p.address}, {p.city}, {p.state} {p.zip_code}
-            </div>
-          </Link>
-        ))}
+            Residential Operating Platform
+          </p>
+          <h1
+            style={{
+              fontSize: 24,
+              fontWeight: 700,
+              color: "#f7fafc",
+              letterSpacing: "-0.02em",
+            }}
+          >
+            Properties
+          </h1>
+          <p style={{ fontSize: 13, color: "#718096", marginTop: 6 }}>
+            Select a property to view its renewal risk dashboard.
+          </p>
+        </div>
+
+        {/* States */}
+        {loading && (
+          <p
+            style={{
+              fontSize: 13,
+              color: "#4a5568",
+              fontFamily: "'IBM Plex Mono', monospace",
+            }}
+          >
+            Loading…
+          </p>
+        )}
+        {error && (
+          <div
+            style={{
+              padding: "12px 16px",
+              background: "rgba(229,62,62,0.1)",
+              border: "1px solid rgba(229,62,62,0.3)",
+              borderRadius: 6,
+              color: "#fc8181",
+              fontSize: 13,
+            }}
+          >
+            ⚠ {error}
+          </div>
+        )}
+
+        {/* Property list */}
+        <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          {properties.map((p) => (
+            <Link
+              key={p.id}
+              to={`/properties/${p.id}/renewal-risk`}
+              style={{
+                display: "block",
+                padding: "16px 20px",
+                background: "rgba(255,255,255,0.03)",
+                border: "1px solid rgba(255,255,255,0.08)",
+                borderRadius: 6,
+                textDecoration: "none",
+                transition: "border-color 0.15s, background 0.15s",
+              }}
+              onMouseEnter={(e) => {
+                (e.currentTarget as HTMLElement).style.borderColor =
+                  "rgba(99,179,237,0.4)";
+                (e.currentTarget as HTMLElement).style.background =
+                  "rgba(99,179,237,0.05)";
+              }}
+              onMouseLeave={(e) => {
+                (e.currentTarget as HTMLElement).style.borderColor =
+                  "rgba(255,255,255,0.08)";
+                (e.currentTarget as HTMLElement).style.background =
+                  "rgba(255,255,255,0.03)";
+              }}
+            >
+              <div
+                style={{
+                  fontWeight: 600,
+                  color: "#f7fafc",
+                  fontSize: 14,
+                  marginBottom: 4,
+                }}
+              >
+                {p.name}
+              </div>
+              <div
+                style={{
+                  fontSize: 12,
+                  color: "#718096",
+                  fontFamily: "'IBM Plex Mono', monospace",
+                }}
+              >
+                {p.address}, {p.city}, {p.state} {p.zip_code}
+              </div>
+            </Link>
+          ))}
+        </div>
       </div>
     </div>
   );
