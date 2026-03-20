@@ -62,6 +62,14 @@ The current `INSERT` adds a new row every run. I assumed this was acceptable for
 
 **Persistent trigger state** — The "✓ Event sent" indicator resets after 3 seconds. It would be more useful to persist it until the next recalculation so there's a visible record of which residents were triggered in the current session.
 
+## Ambiguities
+
+**Residents missing unit_pricing data**
+The spec says to use the most recent unit_pricing record, but doesn't specify what to do if none exists. Decision: I used JOIN LATERAL which silently excludes any resident whose unit has no pricing row — they won't appear in the results or the count. I chose this over a fallback of 0% rent gap because returning a score without real pricing data could be misleading to a property manager. In production I'd surface a warning listing which units are missing data.
+
+**"Last 6 months" for delinquency**
+The spec says any `late_fee` in the last 6 months triggers the delinquency signal, but doesn't clarify if that means 180 fixed days or 6 calendar months. **Decision:** I used `CURRENT_DATE - INTERVAL '6 months'` which in PostgreSQL counts calendar months — this felt more natural for a billing context where "6 months ago" means the same date 6 months back, not exactly 180 days.
+
 ## AI assistance
 
 I used Claude (Anthropic) throughout this project.
